@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Girlfriend ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ff4d6d);
+background-size:400% 400%;
+animation:bgMove 8s infinite alternate;
+}
+
+@keyframes bgMove{
+
+0%{background-position:left;}
+100%{background-position:right;}
+
+}
+
+.container{
+
+background:white;
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,.3);
+z-index:10;
+
+}
+
+h1{
+
+color:#ff0066;
+margin-bottom:15px;
+
+}
+
+p{
+
+font-size:20px;
+margin-bottom:25px;
+
+}
+
+button{
+
+padding:12px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:10px;
+transition:.3s;
+
+}
+
+#yes{
+
+background:#28a745;
+color:white;
+
+}
+
+#yes:hover{
+
+transform:scale(1.1);
+
+}
+
+#no{
+
+background:red;
+color:white;
+position:absolute;
+
+}
+
+.heart{
+
+position:fixed;
+top:-30px;
+font-size:25px;
+animation:fall linear forwards;
+pointer-events:none;
+
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-20px) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+.floatHeart{
+
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:up 8s linear infinite;
+opacity:.7;
+
+}
+
+@keyframes up{
+
+0%{
+transform:translateY(0);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-110vh);
+opacity:0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" autoplay loop>
+    <source src="song.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>❤️ Will You Be My Girlfriend? ❤️</h1>
+
+<p>
+
+From the day I met you ❤️<br><br>
+
+You became the reason behind my smile 😊<br><br>
+
+Will you stay with me forever? 💖
+
+</p>
+
+<button id="yes">Yes ❤️</button>
+
+<button id="no">No 💔</button>
+
+</div>
+
+<script>
+
+// Music
+const music=document.getElementById("music");
+
+window.onload=()=>{
+
+music.play().catch(()=>{
+
+document.body.addEventListener("click",()=>{
+
+music.play();
+
+},{once:true});
+
+});
+
+};
+
+// Heart Rain
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+heart.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},5000);
+
+}
+
+setInterval(createHeart,150);
+
+// Floating Hearts
+
+function floating(){
+
+const h=document.createElement("div");
+
+h.className="floatHeart";
+
+h.innerHTML="💕";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.remove();
+
+},9000);
+
+}
+
+setInterval(floating,500);
+
+// No Button Run
+
+const no=document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+
+let x=Math.random()*(window.innerWidth-120);
+
+let y=Math.random()*(window.innerHeight-70);
+
+no.style.left=x+"px";
+no.style.top=y+"px";
+
+});
+
+// Yes Button
+
+document.getElementById("yes").onclick=function(){
+
+document.body.innerHTML=`
+
+<div style="height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:#ffb6c1;
+font-size:45px;
+color:#d6005c;
+font-family:Arial;
+text-align:center;">
+
+<h1>❤️ YAYYYYY ❤️</h1>
+
+<h2>Thank You So Much MANKUU.🧿🥰</h2>
+
+<p>I Promise I'll Always Make You Smile 💖</p>
+
+</div>
+
+`;
+
+};
+
+</script>
+
+</body>
+</html>
